@@ -1,5 +1,5 @@
-from exceptions import *
-from utils import bresenham_line
+from .exceptions import *
+from ._utils import bresenham_line
 
 
 class Pattern:

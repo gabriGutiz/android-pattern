@@ -1,5 +1,5 @@
-from pattern import Pattern
-from exceptions import PatternException, PatternEndedException, InvalidPositionException
+from Pattern import Pattern
+from Pattern.exceptions import PatternException, PatternEndedException, InvalidPositionException
 
 
 def main():
