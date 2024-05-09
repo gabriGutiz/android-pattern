@@ -63,6 +63,9 @@ class Pattern:
 
         
     def ended(self) -> bool:
+        if self._ended:
+            return self._ended
+
         not_visited = [i for i in range(1, 10) if i not in self._accessed_points]
         self._ended = len(not_visited) == 0
         return self._ended
@@ -86,3 +89,10 @@ class Pattern:
     def get_pattern(self) -> list[int]:
         return self._pattern
 
+
+    def end(self) -> bool:
+        if not self._pattern:
+            return False
+
+        self._ended = True
+        return True

@@ -10,6 +10,7 @@ def main():
         position = input('Position: ')
 
         if position == 'e':
+            pattern.end()
             print(f'Pattern ended: {pattern.get_pattern()}')
             break
 
