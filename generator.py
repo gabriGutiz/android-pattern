@@ -1,5 +1,5 @@
-from pattern import Pattern
-from exceptions import *
+from Pattern import Pattern
+from Pattern.exceptions import *
 
 
 def patterns(curr: list[int], positions: list[int]) -> list[list[int]]:
