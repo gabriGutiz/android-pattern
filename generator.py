@@ -34,14 +34,21 @@ def generate(path: str = './patterns.txt', dim: int = 3):
             positions = [j for j in range(1, dim**2 + 1) if j != i]
             patterns_lst = patterns([i], positions)
 
+            results_lst = []
             for p in patterns_lst:
                 patt = get_pattern(p, dim)
-
                 if not patt:
                     continue
 
                 p = [str(i) for i in patt.get_pattern()]
-                file.write('-'.join(p) + '\n')
+                str_patt = '-'.join(p)
+
+                if str_patt in results_lst:
+                    continue
+
+                results_lst.append(str_patt)
+                file.write(str_patt + '\n')
+
 
 
 if __name__ == '__main__':
