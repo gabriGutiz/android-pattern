@@ -92,7 +92,7 @@ def use_all_points(pattern: list[int], dim: int = 3) -> bool:
     return True
 
 
-def generate(path: str = './patterns.txt', dim: int = 3, validate_symmetry: bool = True, symm_path: str = './symmetrics.txt'):
+def generate(path: str = './patterns.txt', dim: int = 3, validate_symmetry: bool = True, symm_path: str = './symmetricals.txt'):
     symmetrics = []
     with open(path, 'w', encoding='utf-8') as file:
         for i in range(1, dim**2 + 1):
