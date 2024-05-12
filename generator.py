@@ -1,8 +1,9 @@
-import pprint
+import os
 
 from Pattern import Pattern
 from Pattern.exceptions import *
 from Pattern._utils import bresenham_line
+from draw_pattern import draw_pattern
 
 
 def patterns(curr: list[int], positions: list[int]) -> list[list[int]]:
@@ -92,7 +93,17 @@ def use_all_points(pattern: list[int], dim: int = 3) -> bool:
     return True
 
 
-def generate(path: str = './patterns.txt', dim: int = 3, validate_symmetry: bool = True, symm_path: str = './symmetricals.txt'):
+def generate(
+        path: str = './patterns.txt',
+        dim: int = 3,
+        validate_symmetry: bool = True,
+        symm_path: str = './symmetricals.txt',
+        images_path: str = './symmetricals'
+    ):
+
+    if validate_symmetry and not os.path.exists(images_path):
+        os.mkdir(images_path)
+
     symmetrics = []
     with open(path, 'w', encoding='utf-8') as file:
         for i in range(1, dim**2 + 1):
@@ -117,6 +128,8 @@ def generate(path: str = './patterns.txt', dim: int = 3, validate_symmetry: bool
                 if validate_symmetry and use_all_points(patt.get_pattern(), dim):
                     if is_symmetric(patt.get_pattern(), dim):
                         symmetrics.append(str_patt)
+                        img = draw_pattern(patt.get_pattern(), dim)
+                        img.save(f'{images_path}/{str_patt}.png', quality=100)
 
     if validate_symmetry and symmetrics:
         with open(symm_path, 'w', encoding='utf-8') as f:
