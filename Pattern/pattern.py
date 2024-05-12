@@ -25,7 +25,7 @@ class Pattern:
 
         # add a list of zeros between all lists in self._grid
         zeros_row = [0 for _ in range(self._grid_len)]
-        self._grid = [item for sublist in zip(self._grid, [zeros_row] * (len(self._grid) - 1)) for item in sublist] + [self._grid[-1]]
+        self._grid = [item for sublist in zip(self._grid, [zeros_row.copy()] * (len(self._grid) - 1)) for item in sublist] + [self._grid[-1]]
 
 
     def _position_is_valid(self, position: int) -> bool:

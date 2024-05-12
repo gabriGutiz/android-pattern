@@ -40,13 +40,13 @@ def create_grid(dim: int = 3) -> list[list[int]]:
         for k, elem in enumerate(row):
             new_row.append(elem)
             if k < len(row) - 1:
-                new_row.extend([0])
+                new_row.extend([0 for _ in range(dim)])
 
         grid.append(new_row)
         zeros_row = [0 for _ in range(len(new_row))]
 
         if i != dim-1:
-            grid.append(zeros_row)
+            [grid.append(zeros_row.copy()) for _ in range(dim)]
 
     return grid
 
@@ -62,7 +62,8 @@ def get_coordinates(position: int, grid: list[list[int]]) -> tuple[int, int]:
 def make_pattern(pattern: list[int], grid: list[list[int]]) -> list[list[int]]:
     positions_pattern = [get_coordinates(pos, grid) for pos in pattern] 
     for i in range(len(grid)):
-        for j in range(len(grid[i])): grid[i][j] = 0
+        for j in range(len(grid[i])):
+            grid[i][j] = 0
 
     for i in range(len(positions_pattern)-1):
         col0, row0 = positions_pattern[i]
